@@ -20,27 +20,23 @@ This is a self-hosted Home Assistant configuration tailored to my specific needs
 
 ## HACS Setup (Docker)
 
+
+### Automated HACS Installation
+
 1. **Open a Terminal**
 
-2. **Enter the Home Assistant Container**  
-	Replace `<container_name>` with your Home Assistant container’s name:
+2. **Make the install script executable:**
 	```
-	docker exec -it <container_name> bash
-	```
-
-3. **Run the HACS Download Script**  
-	Inside the container, run:
-	```
-	wget -O - https://get.hacs.xyz | bash -
+	chmod +x install-hacs.sh
 	```
 
-4. **Restart Home Assistant**  
-	Exit the container and restart it:
+3. **Run the script:**
 	```
-	docker restart <container_name>
+	./install-hacs.sh
 	```
+	The script will install HACS inside the running `homeassistant` container. You will be prompted to restart the container after installation.
 
-5. **Complete HACS Setup in the UI**  
+4. **Complete HACS Setup in the UI**
 	- Go to **Settings > Devices & Services > Integrations** in Home Assistant.
 	- Click **Add Integration** and search for "HACS".
 	- Follow the on-screen instructions.
